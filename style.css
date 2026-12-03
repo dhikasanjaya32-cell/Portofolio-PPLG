@@ -1,0 +1,600 @@
+/* VARIABEL WARNA TEMA GELAP (DEFAULT - LUAR ANGKASA) */
+:root {
+    --bg-primary: #060913;
+    --bg-secondary: #0d1326;
+    --glass-bg: rgba(16, 24, 48, 0.65);
+    --glass-border: rgba(56, 189, 248, 0.25);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-cyan: #38bdf8;
+    --accent-purple: #818cf8;
+    --glow-shadow: 0 0 25px rgba(56, 189, 248, 0.25);
+    --nav-bg: rgba(6, 9, 19, 0.85);
+}
+
+/* VARIABEL WARNA TEMA TERANG (STASIUN ORBIT SIANG) */
+[data-theme="light"] {
+    --bg-primary: #f0f4f8;
+    --bg-secondary: #e2e8f0;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(14, 165, 233, 0.3);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent-cyan: #0284c7;
+    --accent-purple: #4f46e5;
+    --glow-shadow: 0 10px 30px rgba(2, 132, 199, 0.12);
+    --nav-bg: rgba(240, 244, 248, 0.9);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Canvas Bintang */
+#starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    z-index: 1000;
+    transition: all 0.4s ease;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 1px;
+}
+
+.logo i, .logo .accent {
+    color: var(--accent-cyan);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent-cyan);
+}
+
+.nav-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.control-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 8px 14px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+    border-color: var(--accent-cyan);
+    box-shadow: var(--glow-shadow);
+    transform: translateY(-2px);
+}
+
+/* HERO / PROFIL SECTION */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 90px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-cyan);
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 14px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+    color: #ffffff;
+    box-shadow: var(--glow-shadow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+.btn-secondary {
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent-cyan);
+    transform: translateY(-3px);
+}
+
+/* BINGKAI FOTO PROFIL MODERN (ASTRONOT HUD) */
+.hero-image-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.orbit-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px dashed var(--accent-cyan);
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.ring-1 {
+    width: 340px;
+    height: 340px;
+    animation: spin 20s linear infinite;
+}
+
+.ring-2 {
+    width: 390px;
+    height: 390px;
+    border-color: var(--accent-purple);
+    animation: spinReverse 30s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+    100% { transform: rotate(-360deg); }
+}
+
+.astronaut-frame {
+    position: relative;
+    width: 280px;
+    height: 320px;
+    padding: 12px;
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: var(--glow-shadow);
+    backdrop-filter: blur(10px);
+    animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+}
+
+.profile-pic {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+/* Sudut Sci-Fi HUD */
+.hud-corner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border: 3px solid var(--accent-cyan);
+}
+.top-left { top: -6px; left: -6px; border-right: none; border-bottom: none; border-radius: 8px 0 0 0; }
+.top-right { top: -6px; right: -6px; border-left: none; border-bottom: none; border-radius: 0 8px 0 0; }
+.bottom-left { bottom: -6px; left: -6px; border-right: none; border-top: none; border-radius: 0 0 0 8px; }
+.bottom-right { bottom: -6px; right: -6px; border-left: none; border-top: none; border-radius: 0 0 8px 0; }
+
+.status-tag {
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-secondary);
+    border: 1px solid var(--accent-cyan);
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #22c55e;
+}
+
+/* SECTION UMUM */
+.section {
+    padding: 90px 0;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    box-shadow: var(--glow-shadow);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent-cyan);
+}
+
+/* TENTANG SAYA */
+.about-card {
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    max-width: 900px;
+    margin: 30px auto 0 auto;
+}
+
+.about-icon {
+    font-size: 3.5rem;
+    color: var(--accent-cyan);
+    background: rgba(56, 189, 248, 0.1);
+    padding: 24px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+
+.about-text {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.info-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pill {
+    background: var(--bg-secondary);
+    border: 1px solid var(--glass-border);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-cyan);
+}
+
+/* PROYEK (HTML, CSS, JS) */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+}
+
+.project-card {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tech-icon {
+    font-size: 3rem;
+}
+.html-color { color: #e34f26; }
+.css-color { color: #264de4; }
+.js-color { color: #f7df1e; }
+
+.project-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem;
+}
+
+.project-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    flex-grow: 1;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 10px;
+}
+.html-fill { background: #e34f26; }
+.css-fill { background: #264de4; }
+.js-fill { background: #f7df1e; }
+
+.tech-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* PRESTASI (5 KOTAK SERTIFIKAT MODERN) */
+.achievements-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 26px;
+}
+
+.cert-card {
+    flex: 1 1 310px;
+    max-width: 355px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.cert-frame {
+    position: relative;
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--glass-border);
+    background: #090d16;
+}
+
+.cert-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.cert-card:hover .cert-frame img {
+    transform: scale(1.08);
+}
+
+.cert-overlay {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(6, 9, 19, 0.85);
+    color: #38bdf8;
+    border: 1px solid #38bdf8;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.cert-info {
+    padding: 22px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cert-info h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.cert-info p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* KONTAK (5 TOMBOL) */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contact-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #ffffff;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.contact-btn i {
+    font-size: 1.4rem;
+}
+
+.contact-btn:hover {
+    transform: translateY(-5px) scale(1.03);
+}
+
+.gmail { background: linear-gradient(135deg, #ea4335, #b91c1c); }
+.github { background: linear-gradient(135deg, #334155, #0f172a); border: 1px solid #475569; }
+.linkedin { background: linear-gradient(135deg, #0a66c2, #0369a1); }
+.whatsapp { background: linear-gradient(135deg, #25d366, #15803d); }
+.tiktok { background: linear-gradient(135deg, #000000, #27272a); border: 1px solid #fe2c55; }
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    background: var(--nav-bg);
+}
+
+/* RESPONSIVE HP / TABLET */
+@media (max-width: 868px) {
+    .nav-links {
+        display: none;
+    }
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .hero-buttons {
+        justify-content: center;
+    }
+    .hero-title {
+        font-size: 2.3rem;
+    }
+    .about-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    .info-pills {
+        justify-content: center;
+    }
+    .cert-card {
+        max-width: 100%;
+    }
+}

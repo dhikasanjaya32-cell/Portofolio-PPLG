@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Astronot & Teknologi | X RPL 4</title>
+    <!-- Font Modern dari Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Ikon dari FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Menghubungkan ke file CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Latar Belakang Bintang Interaktif -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Navigasi Atas -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-user-astronaut"></i>
+            <span>ASTRO<span class="accent">.DEV</span></span>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="#profil" data-i18n="nav_profile">Profil</a></li>
+            <li><a href="#tentang" data-i18n="nav_about">Tentang Saya</a></li>
+            <li><a href="#proyek" data-i18n="nav_projects">Proyek</a></li>
+            <li><a href="#prestasi" data-i18n="nav_achievements">Prestasi</a></li>
+            <li><a href="#kontak" data-i18n="nav_contact">Kontak</a></li>
+        </ul>
+
+        <!-- Kontrol Bahasa & Tema -->
+        <div class="nav-controls">
+            <button id="lang-toggle" class="control-btn" title="Ganti Bahasa">
+                <i class="fa-solid fa-globe"></i> <span id="lang-text">ID</span>
+            </button>
+            <button id="theme-toggle" class="control-btn" title="Ganti Tema">
+                <i class="fa-solid fa-sun" id="theme-icon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- BAGIAN 1: PROFIL -->
+    <section id="profil" class="hero-section">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <div class="badge">
+                    <i class="fa-solid fa-rocket"></i> 
+                    <span data-i18n="hero_badge">Penjelajah Kode Masa Depan</span>
+                </div>
+                <h1 class="hero-title">
+                    <span data-i18n="hero_greeting">Halo, Saya</span> <br>
+                    <!-- GANTI NAMA ANDA DI SINI -->
+                    <span class="gradient-text">Muhammad Satrio Wicaksono</span>
+                </h1>
+                <p class="hero-subtitle" data-i18n="hero_role">
+                    Siswa Rekayasa Perangkat Lunak | SMK Krian 1
+                </p>
+                <div class="hero-buttons">
+                    <a href="#proyek" class="btn-primary">
+                        <span data-i18n="hero_btn_work">Lihat Proyek</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#kontak" class="btn-secondary" data-i18n="hero_btn_contact">Hubungi Saya</a>
+                </div>
+            </div>
+
+            <!-- Bingkai Foto Profil Modern bertema Sci-Fi / Astronot -->
+            <div class="hero-image-wrapper">
+                <div class="orbit-ring ring-1"></div>
+                <div class="orbit-ring ring-2"></div>
+                <div class="astronaut-frame">
+                    <!-- GANTI 'src' DENGAN LINK ATAU NAMA FILE FOTO ANDA -->
+                    <img src="https://cdn.phototourl.com/anon/2026-12-03-e50b2458-d675-4c1b-82da-55e4e475b2ac.jpg" alt="Foto Profil" class="profile-pic">
+                    <div class="hud-corner top-left"></div>
+                    <div class="hud-corner top-right"></div>
+                    <div class="hud-corner bottom-left"></div>
+                    <div class="hud-corner bottom-right"></div>
+                    <div class="status-tag">
+                        <span class="pulse-dot"></span> ONLINE // X RPL 4
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BAGIAN 2: TENTANG SAYA -->
+    <section id="tentang" class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="about_title">Tentang Saya</h2>
+            <div class="glass-card about-card">
+                <div class="about-icon">
+                    <i class="fa-solid fa-satellite-dish"></i>
+                </div>
+                <div class="about-content">
+                    <p class="about-text" data-i18n="about_desc">
+                        "Saya anak SMK Krian 1 Sekarang berada di kelas X RPL 4, Meskipun saya saat ini masih belum sangat paham tentang coding atau materi di jurusan saya, namun saya memiliki rasa ingin tahu yang tinggi dan terus bersemangat menjelajahi dunia teknologi layaknya astronot yang menjelajahi luar angkasa."
+                    </p>
+                    <div class="info-pills">
+                        <span class="pill"><i class="fa-solid fa-school"></i> SMK Krian 1</span>
+                        <span class="pill"><i class="fa-solid fa-laptop-code"></i> Kelas X RPL 4</span>
+                        <span class="pill"><i class="fa-solid fa-meteor"></i> Future Developer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BAGIAN 3: PROYEK (HTML, CSS, JS) -->
+    <section id="proyek" class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="projects_title">Proyek & Teknologi</h2>
+            <p class="section-subtitle" data-i18n="projects_subtitle">Fondasi teknologi utama yang sedang saya pelajari dan kembangkan.</p>
+            
+            <div class="projects-grid">
+                <!-- Kotak Proyek 1: HTML -->
+                <div class="glass-card project-card">
+                    <div class="tech-icon html-color">
+                        <i class="fa-brands fa-html5"></i>
+                    </div>
+                    <h3>HTML5</h3>
+                    <p data-i18n="proj_html_desc">
+                        Membangun kerangka struktur website yang rapi, semantik, dan terorganisir sebagai fondasi utama halaman web modern.
+                    </p>
+                    <div class="progress-bar">
+                        <div class="progress-fill html-fill" style="width: 75%;"></div>
+                    </div>
+                    <span class="tech-tag">Structure & Semantic</span>
+                </div>
+
+                <!-- Kotak Proyek 2: CSS -->
+                <div class="glass-card project-card">
+                    <div class="tech-icon css-color">
+                        <i class="fa-brands fa-css3-alt"></i>
+                    </div>
+                    <h3>CSS3</h3>
+                    <p data-i18n="proj_css_desc">
+                        Merancang tampilan visual yang estetis, tata letak responsif, animasi halus, serta efek kaca futuristik (Glassmorphism).
+                    </p>
+                    <div class="progress-bar">
+                        <div class="progress-fill css-fill" style="width: 65%;"></div>
+                    </div>
+                    <span class="tech-tag">Styling & Animation</span>
+                </div>
+
+                <!-- Kotak Proyek 3: JavaScript -->
+                <div class="glass-card project-card">
+                    <div class="tech-icon js-color">
+                        <i class="fa-brands fa-js"></i>
+                    </div>
+                    <h3>JavaScript</h3>
+                    <p data-i18n="proj_js_desc">
+                        Menghidupkan website dengan logika pemrograman interaktif, manipulasi DOM, fitur ganti bahasa, dan pengubah tema.
+                    </p>
+                    <div class="progress-bar">
+                        <div class="progress-fill js-fill" style="width: 50%;"></div>
+                    </div>
+                    <span class="tech-tag">Logic & Interactivity</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BAGIAN 4: PRESTASI (5 KOTAK DENGAN BINGKAI SERTIFIKAT/FOTO) -->
+    <section id="prestasi" class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="achievements_title">Prestasi & Sertifikat</h2>
+            <p class="section-subtitle" data-i18n="achievements_subtitle">Rekam jejak pencapaian dan dokumentasi sertifikat selama perjalanan belajar dan kompetisi.</p>
+
+            <div class="achievements-grid">
+                <!-- Kotak Prestasi 1 -->
+                <div class="glass-card cert-card">
+                    <div class="cert-frame">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-03-1e4b3358-647b-4f47-abe9-0de23e17d742.jpg" alt="Sertifikat Pleton terfavorit LKBB BRIGASTU">
+                        <div class="cert-overlay">
+                            <span>#01</span>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3 data-i18n="cert1_title">Sertifikat Pleton terfavorit LKBB BRIGASTU</h3>
+                        <p data-i18n="cert1_desc">Penghargaan kategori pleton terfavorit dalam ajang kompetisi LKBB BRIGASTU.</p>
+                    </div>
+                </div>
+
+                <!-- Kotak Prestasi 2 -->
+                <div class="glass-card cert-card">
+                    <div class="cert-frame">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-03-da0ecde0-df05-43ca-b2dd-0dd018daa7fc.jpg" alt="Sertifikat Juara harapan 3 LKBB BRIGASTU">
+                        <div class="cert-overlay">
+                            <span>#02</span>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3 data-i18n="cert2_title">Sertifikat Juara harapan 3 LKBB BRIGASTU</h3>
+                        <p data-i18n="cert2_desc">Pencapaian Juara Harapan 3 berkat kekompakan dan disiplin tim di LKBB BRIGASTU.</p>
+                    </div>
+                </div>
+
+                <!-- Kotak Prestasi 3 -->
+                <div class="glass-card cert-card">
+                    <div class="cert-frame">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-03-82a2db61-017c-49fd-b7eb-4852fa0b8b51.jpg" alt="Sertifikat Juara Utama 2 LKBB DEG2AN">
+                        <div class="cert-overlay">
+                            <span>#03</span>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3 data-i18n="cert3_title">Sertifikat Juara Utama 2 LKBB DEG2AN</h3>
+                        <p data-i18n="cert3_desc">Meraih posisi Juara Utama 2 dalam perlombaan baris-berbaris LKBB DEG2AN.</p>
+                    </div>
+                </div>
+
+                <!-- Kotak Prestasi 4 -->
+                <div class="glass-card cert-card">
+                    <div class="cert-frame">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-03-99e1b545-45c3-4945-92e4-14a9fc0847e4.jpg" alt="Sertifikat HTML">
+                        <div class="cert-overlay">
+                            <span>#04</span>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3 data-i18n="cert4_title">Sertifikat HTML</h3>
+                        <p data-i18n="cert4_desc">Sertifikat kelulusan penguasaan struktur dasar pembuatan halaman web menggunakan HTML.</p>
+                    </div>
+                </div>
+
+                <!-- Kotak Prestasi 5 -->
+                <div class="glass-card cert-card">
+                    <div class="cert-frame">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-03-11e147d0-c67a-4a26-897c-ce9db2296bff.jpg" alt="Sertifikat CSS">
+                        <div class="cert-overlay">
+                            <span>#05</span>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3 data-i18n="cert5_title">Sertifikat CSS</h3>
+                        <p data-i18n="cert5_desc">Sertifikat kelulusan perancangan gaya, tata letak, dan desain visual web dengan CSS.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BAGIAN 5: KONTAK (5 TOMBOL SOSIAL MEDIA) -->
+    <section id="kontak" class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="contact_title">Hubungi Saya</h2>
+            <p class="section-subtitle" data-i18n="contact_subtitle">Kirim sinyal komunikasi melalui platform di bawah ini.</p>
+
+            <div class="contact-grid">
+                <!-- Tombol 1: Gmail -->
+                <a href="dikasanjaya32@gmail.com" target="_blank" class="contact-btn gmail">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Gmail</span>
+                </a>
+
+                <!-- Tombol 2: GitHub -->
+                <a href="https://github.com/dhikasanjaya32-cell" target="_blank" class="contact-btn github">
+                    <i class="fa-brands fa-github"></i>
+                    <span>GitHub</span>
+                </a>
+
+                <!-- Tombol 3: LinkedIn -->
+                <a href="https://www.linkedin.com/in/mohammad-satrio-wicaksono-9224bb453/" target="_blank" class="contact-btn linkedin">
+                    <i class="fa-brands fa-linkedin"></i>
+                    <span>LinkedIn</span>
+                </a>
+
+                <!-- Tombol 4: WhatsApp -->
+                <a href="wa.me/6285739631071" target="_blank" class="contact-btn whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+
+                <!-- Tombol 5: TikTok -->
+                <a href="https://www.tiktok.com/@scnd.varxyy_?_r=1&_t=ZS-9BpCHQBwMqs" target="_blank" class="contact-btn tiktok">
+                    <i class="fa-brands fa-tiktok"></i>
+                    <span>TikTok</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 | <span data-i18n="footer_text">Dibuat dengan semangat eksplorasi luar angkasa oleh Siswa X RPL 4 SMK Krian 1</span></p>
+    </footer>
+
+    <!-- Menghubungkan ke file JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
